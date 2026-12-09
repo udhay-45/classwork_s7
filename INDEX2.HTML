@@ -1,0 +1,36 @@
+<!DOCTYPE html> <html> <head>  
+
+       <title>Online Food Delivery System</title> </head> 
+         <body>       <h2>Online Food Delivery System</h2>  
+         
+         <button onclick="loadRestaurants()">Load Restaurants</button>    
+            <div id="result"></div> 
+                  <script>      
+                       async function loadRestaurants() {        
+                               try {              
+                                   // Fetch JSON data    
+                                                let response = await fetch("Restuarent.json"); 
+                                                
+                let data = await response.json();             
+                      let output = "";                   
+                                      data.forEach(function(r) {            
+                                                   output += "<h3>" + r.name + "</h3>";      
+               output += "Category: " + r.category + "<br>";      
+                              output += "Location: " + r.location + "<br><br>";
+                                 CO3 Topics  ·  Page 7          
+                                
+                                
+                                });    
+                                                document.getElementById("result").innerHTML = output;  
+             }            
+              catch(error) { 
+                                document.getElementById("result").innerHTML =                    
+                                 "Error loading restaurant details";             }    
+                                 
+                                 
+
+
+
+  }     </script>
+   </body>
+   </html> 
